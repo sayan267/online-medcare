@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Login - GP6 MedCare</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f8ff;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 400px;
+      margin: 100px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #007bff;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      font-weight: bold;
+      border: none;
+    }
+    .error {
+      color: red;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Patient Login</h2>
+  <form onsubmit="return validateLogin()">
+    <input type="text" id="username" placeholder="Enter Patient ID" required>
+    <input type="password" id="password" placeholder="Enter Password" required>
+    <button type="submit">Log In</button>
+    <p class="error" id="errorMsg"></p>
+  </form>
+</div>
+
+<script>
+  function validateLogin() {
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+    const errorMsg = document.getElementById("errorMsg");
+
+    // Dummy credentials (for demo purposes)
+    if (user === "grp6" && pass === "fiem") {
+      window.location.href = "patient-dashboard.html"; // redirect after login
+      return false;
+    } else {
+      errorMsg.textContent = "Invalid username or password.";
+      return false;
+    }
+  }
+</script>
+
+</body>
+</html>

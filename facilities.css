@@ -1,0 +1,91 @@
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f2f5f9;
+    color: #222;
+}
+
+
+.header {
+    background-color: #035b16;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.header .logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.header .logo span {
+    color: #ffdd57;
+}
+
+.header nav a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 20px;
+    transition: background 0.3s;
+}
+
+.header nav a:hover,
+.header nav a.active {
+    background-color: #056f1c;
+}
+
+
+.facilities-section {
+    padding: 60px 20px;
+    background: white;
+    text-align: center;
+}
+
+.facilities-section .container {
+    max-width: 800px;
+    margin: auto;
+}
+
+.facilities-section h1 {
+    font-size: 2.5rem;
+    color: #609b08;
+    margin-bottom: 20px;
+}
+
+.facilities-section p {
+    font-size: 18px;
+    color: #444;
+    text-align: justify;
+    line-height: 1.8;
+}
+
+
+.footer {
+    background: #343a40;
+    color: #fff;
+    text-align: center;
+    padding: 15px 10px;
+    font-size: 14px;
+}
+
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .header nav a {
+        display: block;
+        margin: 10px 0;
+    }
+
+    .facilities-section h1 {
+        font-size: 2rem;
+    }
+}

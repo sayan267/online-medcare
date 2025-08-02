@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Patient Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial;
+      margin: 0;
+      background-color: #eef5ff;
+    }
+    header {
+      background-color: #007bff;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 30px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: 0.3s;
+    }
+    .card:hover {
+      transform: scale(1.03);
+    }
+    .card h3 {
+      color: #007bff;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Welcome to MedCare Patient Dashboard</h1>
+</header>
+
+<section class="dashboard">
+  <div class="card">
+    <h3>📅 Appointments</h3>
+    <p>Book, reschedule, or cancel doctor visits.</p>
+  </div>
+  <a href="medicine-scanner.html" style="text-decoration: none;">
+    <div class="card">
+      <h3>💊 Medicine Scanner</h3>
+      <p>Scan prescriptions and get medicine details.</p>
+    </div>
+  </a>
+  <div class="card">
+    <h3>🧑‍⚕️ Doctor Consult</h3>
+    <p>Connect with specialists online or in person.</p>
+  </div>
+  <div class="card">
+    <h3>📁 Medical Records</h3>
+    <p>Access your reports, prescriptions, and history.</p>
+  </div>
+  <div class="card">
+    <h3>📢 Notifications</h3>
+    <p>Reminders for follow-ups and medication.</p>
+  </div>
+</section>
+
+</body>
+</html>

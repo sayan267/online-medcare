@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Medicine Scanner - MedCare</title>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <style >
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef5ff;
+      text-align: center;
+      padding: 30px;
+    }
+    #reader {
+      width: 320px;
+      margin: auto;
+    }
+    #result {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .status-ok {
+      color: green;
+    }
+    .status-warn {
+      color: orange;
+    }
+    .status-expired {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📷 Medicine Scanner</h1>
+  <p>Scan the barcode/QR code on your medicine strip or bottle.</p>
+
+  <div id="reader"></div>
+  <div id="result"></div>
+
+  <script >
+  
+
+    const mockMedicineDatabase = {
+      "MED123": {
+        name: "Paracetamol 500mg",
+        expiry: "2026-12-31",
+        usesFor: ["Fever", "Mild Pain"]
+      },
+      "MED456": {
+        name: "Ibuprofen 200mg",
+        expiry: "2024-05-10",
+        usesFor: ["Inflammation", "Pain"]
+      },
+      "MED789": {
+        name: "Amoxicillin 250mg",
+        expiry: "2025-11-01",
+        usesFor: ["Infection"]
+      }
+    };
+
+    const userIssue = "Pain"; // you can customize or get from patient profile
+
+    function checkMedicine(code) {
+      const med = mockMedicineDatabase[code];
+      const resultDiv = document.getElementById("result");
+
+      if (!med) {
+        resultDiv.innerHTML = `<p class="status-warn">Medicine not found in database.</p>`;
+        return;
+      }
+
+      const today = new Date();
+      const expiry = new Date(med.expiry);
+
+      const isExpired = expiry < today;
+      const isMatch = med.usesFor.includes(userIssue);
+
+      resultDiv.innerHTML = `
+        <h3>${med.name}</h3>
+        <p>Expiry Date: ${med.expiry}</p>
+        <p class="${isExpired ? 'status-expired' : 'status-ok'}">
+          ${isExpired ? '❌ Expired' : '✅ Not Expired'}
+        </p>
+        <p class="${isMatch ? 'status-ok' : 'status-warn'}">
+          ${isMatch ? '✔️ Suitable for your issue: ' + userIssue : '⚠️ Not recommended for: ' + userIssue}
+        </p>
+      `;
+    }
+
+    const scanner = new Html5Qrcode("reader");
+    scanner.start(
+      { facingMode: "environment" },
+      {
+        fps: 10,
+        qrbox: { width: 250, height: 250 }
+      },
+      (decodedText, decodedResult) => {
+        scanner.stop(); // Stop after first scan
+        checkMedicine(decodedText);
+      },
+      (errorMsg) => {
+        // ignore scanning errors
+      }
+    ).catch(err => {
+      document.getElementById("result").innerText = "Camera error: " + err;
+    });
+  </script>
+
+</body>
+</html>
